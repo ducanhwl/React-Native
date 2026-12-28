@@ -22,30 +22,30 @@
 
 | Dòng code chính |
 |---|---|
-| `<FlatList data={categories} horizontal showsHorizontalScrollIndicator={false} .../>` |
-| `const active = item === selected;` |
-| `<TouchableOpacity style={[styles.chip, active && styles.chipActive]}>` | 
-| `backgroundColor: '#E3F2FD' → '#1E88E5' | color: '#1E88E5' → '#fff'` | 
+| `<FlatList data={categories} horizontal showsHorizontalScrollIndicator={false} .../>` 
+| `const active = item === selected;` 
+| `<TouchableOpacity style={[styles.chip, active && styles.chipActive]}>` 
+| `backgroundColor: '#E3F2FD' → '#1E88E5' | color: '#1E88E5' → '#fff'` 
 
 ###  FavoriteCard – Card ngang trong danh sách yêu thích, nút xóa ✕
 
 | Dòng code chính | 
 |---|
-| `<TouchableOpacity style={styles.card} onPress={onPress}>` | 
-| `<Image source={{ uri: destination.image }} style={styles.image} />` | 
-| `<Text style={styles.rating}>⭐ {destination.rating}</Text>` | 
-| `<TouchableOpacity style={styles.removeBtn} onPress={onRemove}><Text>✕</Text></TouchableOpacity>` | 
-| `flexDirection: 'row' | width: 80, height: 80 | borderRadius: 16, backgroundColor: '#FFEBEE'` |
+| `<TouchableOpacity style={styles.card} onPress={onPress}>` 
+| `<Image source={{ uri: destination.image }} style={styles.image} />` 
+| `<Text style={styles.rating}>⭐ {destination.rating}</Text>` 
+| `<TouchableOpacity style={styles.removeBtn} onPress={onRemove}><Text>✕</Text></TouchableOpacity>` 
+| `flexDirection: 'row' | width: 80, height: 80 | borderRadius: 16, backgroundColor: '#FFEBEE'` 
 
 ###  ProfileInfo – Thông tin cá nhân + thống kê chuyến đi / yêu thích
 
 | Dòng code chính |
-| `<Image source={{ uri: avatar }} style={styles.avatar} />` | 
-| `<Text style={styles.name}>{name}</Text>` |
-| `<Text style={styles.email}>{email}</Text>` | 
-| `<View style={styles.statsRow}>` | 
-| `<View style={styles.statItem}><Text style={styles.statNumber}>{trips}</Text></View>` | 
-| `<View style={styles.divider} />` | 
+| `<Image source={{ uri: avatar }} style={styles.avatar} />` 
+| `<Text style={styles.name}>{name}</Text>` 
+| `<Text style={styles.email}>{email}</Text>` 
+| `<View style={styles.statsRow}>` 
+| `<View style={styles.statItem}><Text style={styles.statNumber}>{trips}</Text></View>` 
+| `<View style={styles.divider} />`
 
 ---
 
@@ -54,7 +54,7 @@
 ###  HomeScreen (Tab Trang chủ)
 
 | Dòng code chính | 
-|---|---|
+|---|
 | `const numColumns = width >= 768 ? 2 : 1;` 
 | `<FlatList key={numColumns} numColumns={numColumns} data={filtered} .../>` 
 | `const filtered = selectedCategory === 'Tất cả' ? destinations : destinations.filter(d => d.category === selectedCategory);`
@@ -69,7 +69,7 @@
 ###  FavoritesScreen (Tab Yêu thích)
 
 | Dòng code chính |
-|---|---|
+|---|
 | `const favoriteDestinations = destinations.filter(d => favorites.includes(d.id));` 
 | `<FavoriteCard destination={item} onPress={...} onRemove={() => toggleFavorite(item.id)} />`
 | `<Text style={styles.empty}>Chưa có địa điểm yêu thích nào.</Text>` 
