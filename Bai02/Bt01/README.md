@@ -1,261 +1,195 @@
 # Link Expo
 https://snack.expo.dev/@ducanh-cdcntt18b/myapp_v2
 
-#  MyApp_V2 - Bài tập React Native
+# MyApp_V2 - Giao diện Ứng dụng React Native
 
 
-
-## Cấu trúc project
+##  Cấu trúc dự án
 
 ```text
-MyApp_V2/
-├── components/
-│   ├── Header.js
-│   ├── StatCard.js
-│   ├── CourseCard.js
-│   └── BottomMenu.js
-├── screens/
-│   ├── HomeScreen.js
-│   ├── CoursesScreen.js
-│   ├── NotificationsScreen.js
-│   └── ProfileScreen.js
-├── App.js
-├── app.json
-├── package.json
-└── README.md
+App.js
+components/
+  ProductCard.js
+context/
+  CartContext.js
+data/
+  products.js
+navigation/
+  RootNavigator.js
+screens/
+  HomeScreen.js
+  ProductDetailScreen.js
+  CartScreen.js
+  ProfileScreen.js
+app.json
+package.json
+README.md
 ```
 
-## Các component và thay đổi giao diện
+##  Component gốc: App
 
-### Header (`components/Header.js`)
-
-**Chức năng:** Hiển thị lời chào, họ tên, MSSV và lớp; nhận dữ liệu mới từ trang Tài khoản.
+Đây là phần mã nguồn quan sát được trong `App.js` (định dạng lại để dễ đọc):
 
 ```jsx
-export default function Header({ profile }) {
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { StatusBar } from 'expo-status-bar';
+import { CartProvider } from './context/CartContext';
+import RootNavigator from './navigation/RootNavigator';
+
+export default function App() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.greeting}>Xin chào!</Text>
-      <Text style={styles.name}>{profile.name}</Text>
-      <Text style={styles.info}>MSSV: {profile.studentId}</Text>
-      <Text style={styles.info}>Lớp: {profile.studentClass}</Text>
-    </View>
+    <SafeAreaProvider>
+      <CartProvider>
+        <NavigationContainer>
+          <StatusBar style="dark" />
+          <RootNavigator />
+        </NavigationContainer>
+      </CartProvider>
+    </SafeAreaProvider>
   );
 }
 ```
 
-**Đổi màu nền, khoảng cách và bo góc:**
+**Giải thích:**
+- `SafeAreaProvider`: cung cấp ngữ cảnh vùng hiển thị an toàn.
+- `CartProvider`: bao bọc cây component để chia sẻ trạng thái giỏ hàng.
+- `NavigationContainer`: bao bọc hệ thống điều hướng.
+- `StatusBar`: đặt kiểu hiển thị thanh trạng thái là `dark`.
+- `RootNavigator`: component điều hướng gốc.
+
+
+
+<img width="1899" height="1015" alt="{3F08E9F0-645C-4935-BA42-91C56E94FCA0}" src="https://github.com/user-attachments/assets/8becec08-147b-4040-8ac6-71d5541c33a2" />
+
+
+
+##  Các component và thay đổi giao diện
+
+###  `ProductCard` - Thẻ sản phẩm
+
+**Vai trò dự kiến:** Hiển thị thông tin của một sản phẩm trên màn hình danh sách.
+
+**Ví dụ code minh họa cách thay đổi giao diện theo thuộc tính:**
 
 ```jsx
-container: {
-  backgroundColor: '#4F46E5',
-  padding: 25,
-  paddingTop: 35,
-  paddingBottom: 30,
-  borderBottomLeftRadius: 25,
-  borderBottomRightRadius: 25,
-}
-```
-
-- `backgroundColor`: màu tím của Header.
-- `padding`: tạo khoảng cách bên trong.
-- `borderBottomLeftRadius`, `borderBottomRightRadius`: bo hai góc dưới.
-
-**Hình ảnh (cần bổ sung ảnh chụp thực tế):**
-
-<img width="1783" height="170" alt="{A4E0A709-F274-44C6-8C1F-BAD78A928C3E}" src="https://github.com/user-attachments/assets/25ffef97-674d-4b9b-bc81-36e7edf46183" />
-
-
-###  StatCard (`components/StatCard.js`)
-
-**Chức năng:** Hiển thị số liệu học tập dưới dạng thẻ.
-
-```jsx
-<View style={styles.statsContainer}>
-  <StatCard title="Khóa học" value="2" icon="📚" />
-  <StatCard title="Đang học" value="2" icon="📖" />
-</View>
-```
-
-**Sắp xếp các thẻ nằm ngang:**
-
-```jsx
-statsContainer: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  gap: 12,
-}
-```
-
-<img width="1911" height="412" alt="{BC06760A-FA7B-4D92-AB5B-F736793CB737}" src="https://github.com/user-attachments/assets/8ffd3849-ea59-4517-9d86-f4688c8b86cf" />
-
-
-###  CourseCard (`components/CourseCard.js`)
-
-**Chức năng:** Hiển thị tên khóa học và giảng viên; có thể tái sử dụng cho nhiều môn.
-
-```jsx
-const COURSES = [
-  { id: '1', title: 'React Native cơ bản', teacher: 'Trần Ngọc Minh' },
-  { id: '2', title: 'Lập trình di động nâng cao', teacher: 'Trần Ngọc Minh' },
-];
-
-{COURSES.map(course => (
-  <CourseCard
-    key={course.id}
-    title={course.title}
-    teacher={course.teacher}
-  />
-))}
-```
-
-- `map()`: tạo thẻ giao diện từ từng phần tử trong mảng.
-- `key`: định danh mỗi phần tử.
-
-<img width="316" height="542" alt="{9B0D0F96-9F62-4013-98EE-81374E68EEAD}" src="https://github.com/user-attachments/assets/3551108a-8748-4f85-bb9c-ff7ea011cdb7" />
-
-###  BottomMenu (`components/BottomMenu.js`)
-
-**Chức năng:** Điều hướng giữa Trang chủ, Khóa học, Thông báo và Tài khoản.
-
-```jsx
-const menuItems = [
-  { id: 'home', icon: '🏠', label: 'Trang chủ' },
-  { id: 'courses', icon: '📚', label: 'Khóa học' },
-  { id: 'notifications', icon: '🔔', label: 'Thông báo' },
-  { id: 'profile', icon: '👤', label: 'Tài khoản' },
-];
-
-<TouchableOpacity onPress={() => onChangeTab(item.id)}>
-  <Text>{item.icon}</Text>
-  <Text>{item.label}</Text>
-</TouchableOpacity>
-```
-
-- `TouchableOpacity`: nút có thể nhấn.
-- `onChangeTab`: đổi màn hình đang chọn.
-
-<img width="313" height="86" alt="{69568F31-F9F8-4EFB-8F76-5AFA332023FE}" src="https://github.com/user-attachments/assets/4a7f20f2-70e7-406c-9d2e-fb567f99e3b0" />
-
-
-##  Các màn hình ứng dụng
-
-###  HomeScreen (`screens/HomeScreen.js`)
-
-**Chức năng:** Kết hợp Header, thẻ thống kê và danh sách khóa học.
-
-```jsx
-export default function HomeScreen({ profile }) {
+function ProductCard({ product, selected, onPress }) {
   return (
-    <ScrollView>
-      <Header profile={profile} />
-      <View>
-        <Text>Tổng quan</Text>
-        <StatCard title="Khóa học" value="2" icon="📚" />
-      </View>
-      <View>
-        <Text>Khóa học của tôi</Text>
-        {COURSES.map(course => (
-          <CourseCard
-            key={course.id}
-            title={course.title}
-            teacher={course.teacher}
-          />
-        ))}
-      </View>
-    </ScrollView>
+    <TouchableOpacity
+      onPress={onPress}
+      style={{
+        padding: 12,
+        borderWidth: selected ? 2 : 1,
+        borderColor: selected ? '#2563eb' : '#ddd',
+        borderRadius: 12,
+      }}
+    >
+      <Text>{product.name}</Text>
+      <Text>{product.price}</Text>
+    </TouchableOpacity>
   );
 }
 ```
 
-<img width="856" height="868" alt="{344BFC27-932A-4406-9E56-62ECAF57015A}" src="https://github.com/user-attachments/assets/667f217d-0acb-4cb0-aed4-d7edbd2b2415" />
+**Thay đổi minh họa:** Khi `selected` chuyển từ `false` sang `true`, viền thẻ đổi từ xám sang xanh và dày hơn. Đây là ví dụ về state/props, **chưa xác nhận dự án hiện tại có hiệu ứng này**.
 
+| Trạng thái | Ảnh cần chụp |
+|---|---|
+| Trước khi chọn | <img width="949" height="487" alt="{1D3E6F04-FF7F-4791-B65C-F9509E124C8E}" src="https://github.com/user-attachments/assets/5aaff057-f153-467f-92a9-e508bb321c47" />
+ |
+| Sau khi chọn |<img width="957" height="548" alt="{B3D11C3D-56B4-43FA-8B32-2B0243999F15}" src="https://github.com/user-attachments/assets/f355c1ad-dcde-422c-9cd2-81fbd34521f7" />
+|
 
-###  CoursesScreen (`screens/CoursesScreen.js`)
+### `HomeScreen` - Màn hình chính
 
-**Chức năng:** Hiển thị khóa học, giảng viên, trạng thái và tìm kiếm theo tên.
+**Vai trò dự kiến:** Chứa danh sách sản phẩm và sử dụng `ProductCard` để hiển thị từng mục.
 
-```jsx
-const [search, setSearch] = useState('');
-const filteredCourses = courses.filter(course =>
-  course.title.toLowerCase().includes(search.toLowerCase())
-);
-```
-
-- `useState`: lưu từ khóa.
-- `filter()` và `includes()`: lọc khóa học theo nội dung nhập.
-
-<img width="843" height="801" alt="{B27FEBD5-9217-4786-8EDE-1D2E494CEB7F}" src="https://github.com/user-attachments/assets/f9a91a14-e1f5-43e6-8b7f-02a8c40af47c" />
-
-### 5.3. NotificationsScreen (`screens/NotificationsScreen.js`)
-
-**Chức năng:** Hiển thị thông báo và đánh dấu đã đọc khi nhấn.
+**Ví dụ code:**
 
 ```jsx
-const markAsRead = id => {
-  setNotifications(previous =>
-    previous.map(item =>
-      item.id === id ? { ...item, read: true } : item
-    )
-  );
-};
+<FlatList
+  data={products}
+  keyExtractor={(item) => String(item.id)}
+  renderItem={({ item }) => (
+    <ProductCard product={item} onPress={() => openProduct(item)} />
+  )}
+/>
 ```
+<img width="1899" height="1048" alt="{5F81B7F2-E4C1-4C0E-967C-90FA09498641}" src="https://github.com/user-attachments/assets/7303f226-bb63-46f8-adbe-8da89534f1a2" />
 
-<img width="847" height="864" alt="{5EBAE220-6ABF-4AA3-8EFA-0965B938640F}" src="https://github.com/user-attachments/assets/826b91d3-5995-4902-898e-103ebe08e440" />
 
+###  `ProductDetailScreen` - Chi tiết sản phẩm
 
-###  ProfileScreen (`screens/ProfileScreen.js`)
+**Vai trò dự kiến:** Hiển thị thông tin chi tiết của sản phẩm được chọn.
 
-**Chức năng:** Xem và chỉnh sửa họ tên, MSSV, lớp; lưu hoặc hủy thay đổi.
+**Ví dụ code:**
 
 ```jsx
-const handleChange = (field, value) => {
-  setForm(previous => ({ ...previous, [field]: value }));
-};
-
-const handleSave = () => {
-  const updatedProfile = {
-    name: form.name.trim(),
-    studentId: form.studentId.trim(),
-    studentClass: form.studentClass.trim(),
-  };
-
-  if (!updatedProfile.name || !updatedProfile.studentId || !updatedProfile.studentClass) {
-    Alert.alert('Thông báo', 'Vui lòng nhập đầy đủ thông tin!');
-    return;
-  }
-
-  setProfile(updatedProfile);
-  setEditing(false);
-};
+<Button title="Thêm vào giỏ hàng" onPress={() => addToCart(product)} />
 ```
-
-- `trim()`: loại khoảng trắng đầu và cuối.
-- `setProfile()`: cập nhật dữ liệu chung.
-- `setEditing(false)`: trở về chế độ xem.
-
-**Hình ảnh trước, trong và sau khi chỉnh sửa:**
-
-<img width="847" height="717" alt="{2F7D327F-5C35-47DE-8225-21681E7E9514}" src="https://github.com/user-attachments/assets/b6df8262-c7c3-495b-b853-7be95b1cd2a6" />
+<img width="952" height="634" alt="{24AE6E22-B5D4-4172-AE23-4A212141BE6B}" src="https://github.com/user-attachments/assets/840a9cad-678a-4a9a-9641-1b2d5ae5de67" />
 
 
-<img width="842" height="499" alt="{7027F953-7205-408F-99E7-EE1071FCBABC}" src="https://github.com/user-attachments/assets/78d7eaea-95de-48bc-be77-2da13333de84" />
+###  `CartContext` - Quản lý trạng thái giỏ hàng
 
+Trong `App.js`, `CartProvider` bao bọc `RootNavigator`, vì vậy các màn hình nằm trong cây này có thể sử dụng context nếu được triển khai tương ứng.
 
-## 6. Đồng bộ dữ liệu giữa các component
-
-Thông tin sinh viên được lưu tại `App.js` và truyền qua `props`:
+**Ví dụ code minh họa:**
 
 ```jsx
-const [profile, setProfile] = useState({
-  name: 'Nguyễn Văn A',
-  studentId: 'SV001',
-  studentClass: 'CNTT',
-});
+const [cartItems, setCartItems] = useState([]);
 
-<HomeScreen profile={profile} />
-<ProfileScreen profile={profile} setProfile={setProfile} />
+function addToCart(product) {
+  setCartItems((items) => [...items, product]);
+}
 ```
 
-**Quy trình:** Chỉnh sửa ở ProfileScreen → gọi `setProfile` → App.js cập nhật trạng thái → HomeScreen truyền dữ liệu mới cho Header.
+
+
+###  `CartScreen` - Màn hình giỏ hàng
+
+**Vai trò dự kiến:** Hiển thị các sản phẩm đã được thêm vào giỏ.
+
+**Ví dụ code:**
+
+```jsx
+{cartItems.length === 0 ? (
+  <Text>Giỏ hàng trống</Text>
+) : (
+  cartItems.map((item, index) => (
+    <Text key={`${item.id}-${index}`}>{item.name}</Text>
+  ))
+)}
+```
+
+**Thay đổi minh họa:**
+- Ban đầu: giỏ hàng trống.
+- Sau khi thêm: xuất hiện sản phẩm trong danh sách.
+
+<img width="971" height="690" alt="{E0E61885-1A59-4EBE-98D7-EBE4B0DAC3B7}" src="https://github.com/user-attachments/assets/9eef9495-906d-4245-80c9-7f48b3a73e1b" />
+
+<img width="960" height="659" alt="{36FDA9C6-A310-4781-9286-C6A85EF6DF73}" src="https://github.com/user-attachments/assets/4f0135d8-113b-454d-b39f-c18e8ddbe710" />
+
+
+
+###  `ProfileScreen` - Màn hình cá nhân
+
+<img width="952" height="658" alt="{D93FB6C4-DE7C-461A-B606-C6B9AC3AD07E}" src="https://github.com/user-attachments/assets/37822127-3686-43b4-9d92-afd3d4957799" />
+
+
+###  `RootNavigator` - Điều hướng
+
+`RootNavigator` được gọi trong `NavigationContainer` tại `App.js`.
+
+```jsx
+<Stack.Navigator>
+  <Stack.Screen name="Home" component={HomeScreen} />
+  <Stack.Screen name="ProductDetail" component={ProductDetailScreen} />
+  <Stack.Screen name="Cart" component={CartScreen} />
+  <Stack.Screen name="Profile" component={ProfileScreen} />
+</Stack.Navigator>
+```
+
+**Thay đổi cần ghi nhận:** Ảnh trước và sau khi chuyển màn hình, ví dụ từ trang chủ sang chi tiết sản phẩm.
 
