@@ -39,39 +39,6 @@ import BookingScreen from './src/screens/BookingScreen';
 import ConfirmationScreen from './src/screens/ConfirmationScreen';
 import AppointmentsScreen from './src/screens/AppointmentsScreen';
 ```
-
-### Giải thích các dòng code
-
-| Code | Vai trò |
-|---|---|
-| `Pressable` | Thành phần có thể nhận thao tác nhấn. |
-| `Text` | Hiển thị văn bản. |
-| `StyleSheet` | Khai báo kiểu giao diện. |
-| `NavigationContainer` | Thành phần bao bọc hệ thống điều hướng. |
-| `createNativeStackNavigator` | Tạo bộ điều hướng kiểu Stack. |
-| `AppointmentProvider` | Provider được import từ context lịch hẹn. |
-| Các import `*Screen` | Nạp những màn hình tương ứng. |
-
-**Ví dụ cách đăng ký màn hình, không phải code đã xác minh:**
-
-```jsx
-const Stack = createNativeStackNavigator();
-
-<NavigationContainer>
-  <AppointmentProvider>
-    <Stack.Navigator>
-      <Stack.Screen name="Home" component={HomeScreen} />
-      <Stack.Screen name="ServiceDetail" component={ServiceDetailScreen} />
-      <Stack.Screen name="Booking" component={BookingScreen} />
-      <Stack.Screen name="Confirmation" component={ConfirmationScreen} />
-      <Stack.Screen name="Appointments" component={AppointmentsScreen} />
-    </Stack.Navigator>
-  </AppointmentProvider>
-</NavigationContainer>
-```
-
-Tên route và vị trí `AppointmentProvider` trong ví dụ cần được đối chiếu với `App.js` thực tế.
-
 ##  Các màn hình và thay đổi giao diện
 
 ###  `HomeScreen` - Trang chủ
