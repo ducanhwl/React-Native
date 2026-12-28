@@ -8,8 +8,8 @@
 
 ###  DestinationCard – Card địa điểm, 1 cột (mobile) / 2 cột (tablet), đổi trạng thái yêu thích
 
-| Dòng code chính | Hình ảnh |
-|---|---|
+| Dòng code chính |
+|---|
 | `const cardWidth = width >= 768 ? '48%' : '100%';` 
 | `<TouchableOpacity style={[styles.card, { width: cardWidth }]} onPress={onPress}>` 
 | `<Image source={{ uri: destination.image }} style={styles.image} />` 
@@ -20,33 +20,32 @@
 
 ###  CategoryList – Dãy chip danh mục ngang, đổi màu khi chọn
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
-| `<FlatList data={categories} horizontal showsHorizontalScrollIndicator={false} .../>` | ![CategoryList ngang](screenshots/03-category-list.png) |
-| `const active = item === selected;` | ![Category chip thường](screenshots/03-category-chip-normal.png) |
-| `<TouchableOpacity style={[styles.chip, active && styles.chipActive]}>` | ![Category chip active](screenshots/03-category-chip-active.png) |
-| `backgroundColor: '#E3F2FD' → '#1E88E5' | color: '#1E88E5' → '#fff'` | ![Category so sánh](screenshots/03-category-compare.png) |
+| `<FlatList data={categories} horizontal showsHorizontalScrollIndicator={false} .../>` |
+| `const active = item === selected;` |
+| `<TouchableOpacity style={[styles.chip, active && styles.chipActive]}>` | 
+| `backgroundColor: '#E3F2FD' → '#1E88E5' | color: '#1E88E5' → '#fff'` | 
 
-### 3.4. FavoriteCard – Card ngang trong danh sách yêu thích, nút xóa ✕
+###  FavoriteCard – Card ngang trong danh sách yêu thích, nút xóa ✕
 
-| Dòng code chính | Hình ảnh |
-|---|---|
-| `<TouchableOpacity style={styles.card} onPress={onPress}>` | ![FavoriteCard](screenshots/04-favorite-card.png) |
-| `<Image source={{ uri: destination.image }} style={styles.image} />` | ![FavoriteCard ảnh](screenshots/04-favorite-card-image.png) |
-| `<Text style={styles.rating}>⭐ {destination.rating}</Text>` | ![FavoriteCard rating](screenshots/04-favorite-card-rating.png) |
-| `<TouchableOpacity style={styles.removeBtn} onPress={onRemove}><Text>✕</Text></TouchableOpacity>` | ![FavoriteCard nút xóa](screenshots/04-favorite-card-remove.png) |
-| `flexDirection: 'row' | width: 80, height: 80 | borderRadius: 16, backgroundColor: '#FFEBEE'` | ![FavoriteCard style](screenshots/04-favorite-card-style.png) |
+| Dòng code chính | 
+|---|
+| `<TouchableOpacity style={styles.card} onPress={onPress}>` | 
+| `<Image source={{ uri: destination.image }} style={styles.image} />` | 
+| `<Text style={styles.rating}>⭐ {destination.rating}</Text>` | 
+| `<TouchableOpacity style={styles.removeBtn} onPress={onRemove}><Text>✕</Text></TouchableOpacity>` | 
+| `flexDirection: 'row' | width: 80, height: 80 | borderRadius: 16, backgroundColor: '#FFEBEE'` |
 
-### 3.5. ProfileInfo – Thông tin cá nhân + thống kê chuyến đi / yêu thích
+###  ProfileInfo – Thông tin cá nhân + thống kê chuyến đi / yêu thích
 
-| Dòng code chính | Hình ảnh |
-|---|---|
-| `<Image source={{ uri: avatar }} style={styles.avatar} />` | ![ProfileInfo avatar](screenshots/05-profile-info-avatar.png) |
-| `<Text style={styles.name}>{name}</Text>` | ![ProfileInfo tên](screenshots/05-profile-info-name.png) |
-| `<Text style={styles.email}>{email}</Text>` | ![ProfileInfo email](screenshots/05-profile-info-email.png) |
-| `<View style={styles.statsRow}>` | ![ProfileInfo stats](screenshots/05-profile-info-stats.png) |
-| `<View style={styles.statItem}><Text style={styles.statNumber}>{trips}</Text></View>` | ![ProfileInfo chuyến đi](screenshots/05-profile-info-trips.png) |
-| `<View style={styles.divider} />` | ![ProfileInfo divider](screenshots/05-profile-info-divider.png) |
+| Dòng code chính |
+| `<Image source={{ uri: avatar }} style={styles.avatar} />` | 
+| `<Text style={styles.name}>{name}</Text>` |
+| `<Text style={styles.email}>{email}</Text>` | 
+| `<View style={styles.statsRow}>` | 
+| `<View style={styles.statItem}><Text style={styles.statNumber}>{trips}</Text></View>` | 
+| `<View style={styles.divider} />` | 
 
 ---
 
@@ -54,7 +53,7 @@
 
 ###  HomeScreen (Tab Trang chủ)
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính | 
 |---|---|
 | `const numColumns = width >= 768 ? 2 : 1;` 
 | `<FlatList key={numColumns} numColumns={numColumns} data={filtered} .../>` 
@@ -69,7 +68,7 @@
 
 ###  FavoritesScreen (Tab Yêu thích)
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
 | `const favoriteDestinations = destinations.filter(d => favorites.includes(d.id));` 
 | `<FavoriteCard destination={item} onPress={...} onRemove={() => toggleFavorite(item.id)} />`
@@ -84,7 +83,7 @@
 <img width="753" height="654" alt="{6CA1AAEB-AEF0-427B-931A-6AB4F15934D9}" src="https://github.com/user-attachments/assets/00be8824-ac52-419f-ac77-214891c5ae52" />
 
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
 | `<ScrollView style={styles.container}><ProfileInfo /></ScrollView>` 
 
@@ -92,7 +91,7 @@
 <img width="762" height="635" alt="{97919483-4FCE-4B20-975D-CE6EA9C63201}" src="https://github.com/user-attachments/assets/afceff88-bf22-4998-bb8e-0aa9237dac66" />
 
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
 | `const { destination } = route.params;` 
 | `const imageHeight = width >= 768 ? 360 : 240;` 
@@ -105,7 +104,7 @@
 
 ### 5.1. Drawer Navigation (gốc)
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
 | `const Drawer = createDrawerNavigator();` 
 | `<Drawer.Screen name="Giới thiệu" component={AboutScreen} />` 
@@ -114,7 +113,7 @@
 
 ###  Tab Navigation (trong Drawer)
 
-| Dòng code chính | Hình ảnh |
+| Dòng code chính |
 |---|---|
 | `const Tab = createBottomTabNavigator();` 
 | `<Tab.Screen name="HomeTab" options={{ title: 'Trang chủ' }}>` 
@@ -124,16 +123,16 @@
 
 ###  Stack Navigation (bao Tab, mở Detail)
 
-| Dòng code chính | Hình ảnh |
-|---|---|
+| Dòng code chính | 
+|---|
 | `const Stack = createNativeStackNavigator();`
 | `<Stack.Screen name="MainTabs" options={{ headerShown: false }}>` 
 | `<Stack.Screen name="Detail" component={DetailScreen} options={{ title: 'Chi tiết địa điểm' }}>` 
 
 ###  Kết hợp 3 tầng trong App.js
 
-| Dòng code chính | Hình ảnh |
-|---|---|
+| Dòng code chính |
+|---|
 | `const [favorites, setFavorites] = useState([]);` 
 | `const toggleFavorite = (id) => setFavorites(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);`
 | `<Drawer.Navigator>` → `<Drawer.Screen name="Trang chủ">` → `<HomeStack>` → `<Stack.Navigator>` → `<MainTabs>` → `<Tab.Navigator>` 
