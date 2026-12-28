@@ -1,3 +1,6 @@
+# Link Expo
+https://snack.expo.dev/@ducanh-cdcntt18b/productapp
+
 # ProductApp - Ứng dụng quản lý sản phẩm
 
 ##  Các component và giao diện
