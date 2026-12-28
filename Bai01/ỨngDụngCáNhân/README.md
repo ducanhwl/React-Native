@@ -6,6 +6,7 @@ https://snack.expo.dev/@ducanh-cdcntt18b/ungdungcanhan
 > Ứng dụng quản lý tủ sách cá nhân xây dựng bằng **React Native + Expo**, chạy trên web (Expo Snack) và mobile (Expo Go).
 
 ---
+<img width="1905" height="1020" alt="{D26C7CA8-9500-4AEA-AB1E-CA0EC2CA37C3}" src="https://github.com/user-attachments/assets/9b80dc98-186e-472c-bf20-6b091a304fc6" />
 
 
 
@@ -21,44 +22,11 @@ https://snack.expo.dev/@ducanh-cdcntt18b/ungdungcanhan
 -  Đánh dấu sách yêu thích
 -  Tự động thích ứng mọi kích cỡ màn hình (điện thoại → tablet → desktop)
 
-**Điểm nhấn thiết kế**: giao diện lấy cảm hứng từ **kệ sách thư viện thực tế** — mỗi cuốn sách hiển thị như một bìa sách thu nhỏ, sắp xếp thành lưới đều đặn, giữ nguyên tỉ lệ bìa 2:3 bất kể màn hình lớn nhỏ.
 
 ---
 
-##   Ý tưởng thiết kế
 
-###  Triết lý giao diện
-
-| Nguyên tắc | Cách thể hiện |
-|---|---|
-| **Bìa sách là trung tâm** | Ảnh bìa chiếm ~75% diện tích thẻ, giữ tỉ lệ `aspectRatio: 2/3` chuẩn như sách thật |
-| **Thông tin tối giản** | Chỉ hiển thị tên (2 dòng) + tác giả (1 dòng) + thể loại (1 dòng) trên thẻ |
-| **Màu sắc trung tính** | Nền `#f5f5f5`, thẻ `#fff`, điểm nhấn `#007AFF` (xanh iOS) → mắt không mỏi khi duyệt nhiều sách |
-| **Khoảng thở rộng rãi** | Padding 12px, gap 12px giữa các thẻ → cảm giác thoáng, dễ phân biệt từng cuốn |
-| **Bóng đổ nhẹ** | `elevation: 2` tạo cảm giác thẻ nổi trên nền, không chìm vào background |
-
-### 2.2. Ý tưởng responsive
-
-Không dùng breakpoint cố định kiểu CSS — thay vào đó, **tính toán động** dựa trên chiều rộng thực tế của cửa sổ:
-
-```
-Số cột = clamp(2, round(width / 200), 6)
-Chiều rộng thẻ = (width - padding*2 - gap*(cols-1)) / cols
-```
-
-Kết quả:
-
-| Thiết bị | Chiều rộng | Số cột |
-|---|---|---|
-| iPhone SE | 375px | 2 |
-| iPhone 14 Pro Max | 430px | 2 |
-| iPad Mini | 768px | 4 |
-| iPad Pro | 1024px | 5 |
-| Desktop | 1280px | 6 |
-
-Người dùng **xoay ngang** hoặc **kéo cửa sổ** → lưới tự sắp xếp lại ngay lập tức mà không cần reload.
-
-### 2.3. Ý tưởng điều hướng
+### Ý tưởng điều hướng
 
 Mô hình **2 tầng**:
 
@@ -71,8 +39,6 @@ Stack Navigator (toàn app)
 ├── BookDetail    → Chi tiết 1 cuốn (mở từ bất kỳ tab nào)
 └── AddEditBook   → Form thêm/sửa (mở từ Home  hoặc Detail )
 ```
-
-**Lý do chọn mô hình này**: Chi tiết sách và form không thuộc về riêng tab nào — chúng là "lớp phủ" lên trên toàn bộ app, nên đặt ở Stack ngoài cùng là hợp lý.
 
 ###  Ý tưởng quản lý state
 
@@ -114,9 +80,9 @@ Stack Navigator (toàn app)
 
 ---
 
-##  4. Chức năng từng component
+##   Chức năng từng component
 
-### 4.1. `BooksContext.js` — Linh hồn dữ liệu
+###  `BooksContext.js` — Linh hồn dữ liệu
 
 **Vai trò**: Cung cấp danh sách sách + các hàm thao tác cho toàn app.
 
@@ -132,7 +98,7 @@ Stack Navigator (toàn app)
 
 ---
 
-### 4.2. `BookCard.js` — Thẻ sách thông minh
+###  `BookCard.js` — Thẻ sách thông minh
 
 **Vai trò**: Hiển thị một cuốn sách dưới dạng thẻ bấm được.
 
@@ -151,7 +117,7 @@ Stack Navigator (toàn app)
 
 ---
 
-### 4.3. `useResponsive()` — Bộ não responsive
+###  `useResponsive()` — Bộ não responsive
 
 **Vai trò**: Một hook duy nhất trả về mọi thông số cần thiết để dựng giao diện thích ứng.
 
@@ -163,33 +129,28 @@ Stack Navigator (toàn app)
 | `cardWidth` | Chiều rộng chính xác cho mỗi thẻ |
 | `padding`, `gap` | Hằng số khoảng cách dùng xuyên suốt |
 
-**Cơ chế hoạt động**:
 
 1. `useWindowDimensions()` của React Native **tự động re-render** component khi cửa sổ đổi kích thước.
 2. Hook tính `gridColumns` và `cardWidth` mới.
 3. Các màn hình dùng hook này tự render lại lưới với số cột mới.
 4. `FlatList` có `key={`home-${gridColumns}`}` → buộc remount khi số cột đổi (vì `numColumns` không thể thay đổi động).
 
-**Tại sao không dùng CSS media query?** React Native không có CSS → phải tính trong JS. Cách này còn mượt hơn vì áp dụng cho cả native lẫn web.
-
 ---
-
-### 4.4. `HomeScreen.js` — Trang chủ
+ 
+###  `HomeScreen.js` — Trang chủ
 
 **Vai trò**: Cửa ngõ chính — hiển thị toàn bộ tủ sách.
 
 | Thành phần | Chức năng |
 |---|---|
 | Header `➕` | Mở `AddEditBook` ở chế độ **thêm mới** (dùng `useLayoutEffect` để chèn vào navigation header) |
-| Heading "📚 Tủ sách của bạn (N)" | Đếm số sách hiện có |
+| Heading " Tủ sách của bạn (N)" | Đếm số sách hiện có |
 | `FlatList` grid | Render từng `BookCard`, nhấn vào → `BookDetail` |
 | `ListEmptyComponent` | Thông báo khi chưa có sách nào |
 
-**Điểm đáng chú ý**: Dùng `navigation.setOptions()` trong `useLayoutEffect` thay vì đặt trong `AppNavigator` → nút ➕ chỉ xuất hiện ở Home, không ảnh hưởng tab khác.
-
 ---
 
-### 4.5. `SearchScreen.js` — Tìm kiếm & lọc
+###  `SearchScreen.js` — Tìm kiếm & lọc
 
 **Vai trò**: Tìm sách nhanh theo 2 tiêu chí kết hợp.
 
@@ -203,7 +164,7 @@ Stack Navigator (toàn app)
 
 ---
 
-### 4.6. `FavoritesScreen.js` — Sách yêu thích
+###  `FavoritesScreen.js` — Sách yêu thích
 
 **Vai trò**: Chỉ hiển thị những sách đã đánh dấu ❤️.
 
@@ -214,9 +175,11 @@ Stack Navigator (toàn app)
 
 ---
 
-### 4.7. `BookDetailScreen.js` — Chi tiết & điểm điều khiển CRUD
+###  `BookDetailScreen.js` — Chi tiết & điểm điều khiển CRUD
 
 **Vai trò**: Hiển thị đầy đủ thông tin 1 cuốn + là **trung tâm điều khiển** (sửa/xoá/yêu thích).
+
+
 
 | Thành phần | Chức năng |
 |---|---|
@@ -239,7 +202,10 @@ Vì `Alert.alert` không hoạt động trên web, cần rẽ nhánh để UX m�
 
 ---
 
-### 4.8. `AddEditBookScreen.js` — Form thêm/sửa
+###  `AddEditBookScreen.js` — Form thêm/sửa
+
+<img width="1061" height="897" alt="{C721081E-EE0F-4E8D-B4D9-3EE5775034C3}" src="https://github.com/user-attachments/assets/f03f6fa7-2a05-4ce2-9f1c-7e21af19556e" />
+
 
 **Vai trò**: Một màn hình **kiêm 2 chế độ** dựa vào `route.params.bookId`.
 
@@ -251,18 +217,16 @@ Vì `Alert.alert` không hoạt động trên web, cần rẽ nhánh để UX m�
 | Link ảnh bìa | ❌ | Mặc định ảnh placeholder; có **preview trực tiếp** khi nhập URL |
 | Mô tả | ❌ | Mặc định "Chưa có mô tả." |
 
-**Cơ chế**:
 
 - `existing = books.find(b => b.id === bookId)` → nếu có → **sửa**, nếu không → **thêm**.
 - Giá trị form khởi tạo từ `existing` → tự động prefill khi sửa.
 - `navigation.setOptions` đổi tiêu đề "Thêm sách mới" ↔ "Sửa sách".
 - Nút submit đổi nhãn "➕ Thêm sách" ↔ "💾 Cập nhật".
 
-**Lợi ích**: Không lặp code form cho 2 màn hình → dễ bảo trì, validate tập trung 1 chỗ.
 
 ---
 
-### 4.9. `AppNavigator.js` — Bản đồ điều hướng
+###  `AppNavigator.js` — Bản đồ điều hướng
 
 **Vai trò**: Định nghĩa toàn bộ cấu trúc màn hình.
 
@@ -286,7 +250,7 @@ Icon đổi theo `focused` → phản hồi thị giác rõ ràng.
 
 ---
 
-### 4.10. `storage.js` — Yêu thích
+###  `storage.js` — Yêu thích
 
 **Vai trò**: Quản lý danh sách ID sách yêu thích.
 
@@ -295,36 +259,6 @@ Icon đổi theo `focused` → phản hồi thị giác rõ ràng.
 | `getFavorites()` | Trả về mảng ID yêu thích (Promise) |
 | `toggleFavorite(id)` | Đảo trạng thái yêu thích của sách → trả về `true`/`false` mới |
 
-**Tại sao trả Promise?** Để sau này thay bằng `AsyncStorage` (bất đồng bộ) mà **không cần sửa code** các màn hình gọi nó.
-
----
-
-##  5. Luồng dữ liệu
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                     BooksProvider                       │
-│  state: [books]  ← seed từ data/books.js                │
-│  actions: addBook / updateBook / deleteBook             │
-└────────────────────┬────────────────────────────────────┘
-                     │ useBooks()
-        ┌────────────┼────────────┬─────────────┐
-        ▼            ▼            ▼             ▼
-   HomeScreen  SearchScreen  Favorites  BookDetail
-        │                                    │
-        │ navigate(bookId)                   │ navigate(bookId)
-        └──────────► BookDetail ◄────────────┘
-                         │
-                         │ navigate(bookId?)
-                         ▼
-                  AddEditBook
-                         │
-                         │ addBook() / updateBook()
-                         ▼
-                  BooksProvider (cập nhật state)
-                         │
-                         └──► Tất cả màn hình tự render lại
-```
 
 **Yêu thích** đi luồng riêng qua `storage.js`, không nằm trong BooksContext vì:
 
@@ -333,7 +267,9 @@ Icon đổi theo `focused` → phản hồi thị giác rõ ràng.
 
 ---
 
-##  6. Responsive — Bảng tổng hợp#
+##  Responsive — Bảng tổng hợp#
+
+<img width="515" height="670" alt="{BE43143A-0E9C-4EE4-B20E-3BDB3D5D20C1}" src="https://github.com/user-attachments/assets/c0262e43-a498-4346-a94a-a32f74c2a21b" />
 
 | Kỹ thuật | Nơi áp dụng | Tác dụng |
 |---|---|---|
@@ -345,54 +281,3 @@ Icon đổi theo `focused` → phản hồi thị giác rõ ràng.
 | `maxWidth` + `alignSelf: 'center'` | Form, Detail | Nội dung không bị kéo quá rộng trên desktop |
 | `width={cardWidth}` | BookCard | Thẻ luôn vừa khít mọi hàng |
 | `numberOfLines` | BookCard | Không tràn chữ, không vỡ layout |
-
----
-
-##  7. Cách chạy
-
-### Trên Expo Snack (nhanh nhất)
-
-1. Mở [snack.expo.dev](https://snack.expo.dev) → tạo Snack mới.
-2. Tạo cấu trúc thư mục như mục **3**.
-3. Copy nội dung các file trong tài liệu này vào đúng vị trí.
-4. Nhấn **Add dependency** và thêm:
-   - `@react-navigation/native`
-   - `@react-navigation/native-stack`
-   - `@react-navigation/bottom-tabs`
-   - `react-native-safe-area-context`
-   - `react-native-screens`
-5. Chạy tab **Web** để test nhanh → hoặc quét QR bằng **Expo Go**.
-
-### Trên máy local
-
-```bash
-npx create-expo-app tu-sach-online
-cd tu-sach-online
-npx expo install @react-navigation/native @react-navigation/native-stack \
-  @react-navigation/bottom-tabs react-native-safe-area-context \
-  react-native-screens
-# Copy các file vào, sau đó:
-npx expo start
-```
-
----
-
-##  8. Checklist test
-
-| Chức năng | Cách test | Kết quả mong đợi |
-|---|---|---|
-| Xem danh sách | Mở app | Lưới 2–6 cột tuỳ màn hình, 10 sách mẫu |
-| Thêm | Home ➕ → điền form → Lưu | Sách mới xuất hiện **đầu danh sách**, số đếm tăng |
-| Validate | Bỏ trống tên/tác giả → Lưu | Alert yêu cầu nhập đủ |
-| Sửa | Detail ✏️ → đổi tên → Cập nhật | Tên đổi ở Detail **và** ở danh sách |
-| Xoá | Detail 🗑️ → xác nhận | Quay về danh sách, sách biến mất |
-| Tìm kiếm | Tab Search, gõ "harry" | Chỉ hiện Harry Potter |
-| Lọc | Chọn thể loại "Khoa học" | Chỉ hiện sách khoa học |
-| Kết hợp | Gõ "sapiens" + chọn "Lịch sử" | Vẫn hiện Sapiens |
-| Yêu thích | Detail ❤️ | Icon đỏ, sách xuất hiện ở tab Favorites |
-| Bỏ yêu thích | Detail ❤️ lần nữa | Sách biến mất khỏi tab Favorites |
-| Responsive | Resize cửa sổ / xoay máy | Số cột tự đổi, thẻ co giãn mượt |
-| Xoá sách yêu thích | Yêu thích → sang Detail → xoá | Sách biến mất khỏi cả Home lẫn Favorites |
-
----
-
