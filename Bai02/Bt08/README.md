@@ -105,7 +105,7 @@
 ### 5.1. Drawer Navigation (gốc)
 
 | Dòng code chính |
-|---|---|
+|---|
 | `const Drawer = createDrawerNavigator();` 
 | `<Drawer.Screen name="Giới thiệu" component={AboutScreen} />` 
 | `<Drawer.Screen name="Cài đặt" component={SettingsScreen} />` 
@@ -114,12 +114,12 @@
 ###  Tab Navigation (trong Drawer)
 
 | Dòng code chính |
-|---|---|
+|---|
 | `const Tab = createBottomTabNavigator();` 
 | `<Tab.Screen name="HomeTab" options={{ title: 'Trang chủ' }}>` 
 | `<Tab.Screen name="FavoritesTab" options={{ title: 'Yêu thích' }}>` 
 | `<Tab.Screen name="ProfileTab" component={ProfileScreen} options={{ title: 'Cá nhân' }}>` 
-| `tabBarActiveTintColor: '#1E88E5' | tabBarInactiveTintColor: '#9E9E9E'` 
+| `tabBarActiveTintColor: '#1E88E5' , tabBarInactiveTintColor: '#9E9E9E'` 
 
 ###  Stack Navigation (bao Tab, mở Detail)
 
