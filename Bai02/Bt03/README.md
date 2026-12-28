@@ -84,19 +84,3 @@ function removeProduct(id) {
 
 Tệp `data/products.js` dùng để tổ chức dữ liệu sản phẩm. Khi báo cáo, trích một phần dữ liệu thực tế và đối chiếu với nội dung được hiển thị trên `ProductCard`.
 
-##  Bảng theo dõi thay đổi giao diện
-
-| Component | Thao tác kiểm tra | Ảnh trước | Ảnh sau |
-|---|---|---|---|
-| ProductCard | Hiển thị sản phẩm | `images/product-card.png` | Chụp sau thay đổi dữ liệu |
-| ProductForm | Nhập thông tin | `images/form-before.png` | `images/form-after.png` |
-| App / danh sách | Xóa sản phẩm (nếu có) | `images/list-before-delete.png` | `images/list-after-delete.png` |
-| App / danh sách | Thêm hoặc sửa sản phẩm (nếu có) | Chụp trước thao tác | Chụp sau thao tác |
-
-##  Cách hoàn thiện hình ảnh
-
-1. Mở ứng dụng tại liên kết Expo Snack phía trên.
-2. Chụp ảnh từng giao diện và trạng thái trước/sau khi thao tác.
-3. Tạo thư mục `images/` bên cạnh `README.md`.
-4. Đặt tên ảnh theo các đường dẫn trong README.
-5. Thay các ví dụ code bằng trích đoạn mã thực tế, nhất là `ProductForm.js` và `App.js`.
