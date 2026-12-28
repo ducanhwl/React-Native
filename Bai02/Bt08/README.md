@@ -21,7 +21,7 @@
 ###  CategoryList – Dãy chip danh mục ngang, đổi màu khi chọn
 
 | Dòng code chính |
-|---|---|
+|---|
 | `<FlatList data={categories} horizontal showsHorizontalScrollIndicator={false} .../>` 
 | `const active = item === selected;` 
 | `<TouchableOpacity style={[styles.chip, active && styles.chipActive]}>` 
@@ -84,7 +84,7 @@
 
 
 | Dòng code chính |
-|---|---|
+|---|
 | `<ScrollView style={styles.container}><ProfileInfo /></ScrollView>` 
 
 ### 4.4. DetailScreen (Stack con)
@@ -92,7 +92,7 @@
 
 
 | Dòng code chính |
-|---|---|
+|---|
 | `const { destination } = route.params;` 
 | `const imageHeight = width >= 768 ? 360 : 240;` 
 | `<Image source={{ uri: destination.image }} style={[styles.image, { height: imageHeight }]} />` 
@@ -100,9 +100,9 @@
 | `<Text style={styles.description}>{destination.description}</Text>` 
 
 
-## 5. Hệ thống điều hướng 
+##  Hệ thống điều hướng 
 
-### 5.1. Drawer Navigation (gốc)
+###  Drawer Navigation (gốc)
 
 | Dòng code chính |
 |---|
