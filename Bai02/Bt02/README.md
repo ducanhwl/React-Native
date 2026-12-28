@@ -1,15 +1,15 @@
 
 # Link Expo
-https://snack.expo.dev/@ducanh-cdcntt18b/myapp_v2
+https://snack.expo.dev/@ducanh-cdcntt18b/learningapp
 
-#  MyApp_V2 - Bài tập React Native
+#  Learning App - Bài tập React Native
 
 
 
 ## Cấu trúc project
 
 ```text
-MyApp_V2/
+Learning App/
 ├── components/
 │   ├── Header.js
 │   ├── StatCard.js
