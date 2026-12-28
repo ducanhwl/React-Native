@@ -10,13 +10,13 @@
 
 | Dòng code chính | Hình ảnh |
 |---|---|
-| `const cardWidth = width >= 768 ? '48%' : '100%';` | ![Card 1 cột](screenshots/02-destination-card-mobile.png) |
-| `<TouchableOpacity style={[styles.card, { width: cardWidth }]} onPress={onPress}>` | ![Card 2 cột](screenshots/02-destination-card-tablet.png) |
-| `<Image source={{ uri: destination.image }} style={styles.image} />` | ![Card ảnh](screenshots/02-destination-card-image.png) |
-| `<Text style={styles.name}>{destination.name}</Text>` | ![Card tên](screenshots/02-destination-card-name.png) |
-| `<Text style={styles.rating}> {destination.rating}</Text>` | ![Card rating](screenshots/02-destination-card-rating.png) |
-| `<TouchableOpacity onPress={onFavoritePress} style={styles.favoriteBtn}>` | ![Card nút yêu thích](screenshots/02-destination-card-favbtn.png) |
-| `{isFavorite ? ' Đã yêu thích' : ' Yêu thích'}` | ![Card trạng thái yêu thích](screenshots/02-destination-card-favstate.png) |
+| `const cardWidth = width >= 768 ? '48%' : '100%';` 
+| `<TouchableOpacity style={[styles.card, { width: cardWidth }]} onPress={onPress}>` 
+| `<Image source={{ uri: destination.image }} style={styles.image} />` 
+| `<Text style={styles.name}>{destination.name}</Text>` 
+| `<Text style={styles.rating}> {destination.rating}</Text>` 
+| `<TouchableOpacity onPress={onFavoritePress} style={styles.favoriteBtn}>` 
+| `{isFavorite ? ' Đã yêu thích' : ' Yêu thích'}` 
 
 ###  CategoryList – Dãy chip danh mục ngang, đổi màu khi chọn
 
