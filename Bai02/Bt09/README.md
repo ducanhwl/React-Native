@@ -192,7 +192,7 @@ Props: `current`, `total`. Thanh tím dài dần theo phần trăm.
 
 | Thẻ 1/5 | Thẻ 2/5 |
 |---|---|
-|<img width="806" height="45" alt="image" src="https://github.com/user-attachments/assets/0c223d0d-c1f9-41f4-b148-21b8fcc90532" />|<img width="560" height="345" alt="{1AF9FF11-D435-4F7C-BFC0-A3A88B956B52}" src="https://github.com/user-attachments/assets/044bf5a4-ac6b-48d3-9b5d-c079bdd042da" />|
+|<img width="806" height="45" alt="image" src="https://github.com/user-attachments/assets/0c223d0d-c1f9-41f4-b148-21b8fcc90532" />|<img width="785" height="45" alt="{1C73DE41-A094-477A-8573-23FF8E8487A9}" src="https://github.com/user-attachments/assets/f1cf0f77-5989-4347-8656-474e5fe1583d" />|
 
 ### 4. StudyControls
 Props: `canGoPrev`, `canGoNext`, `onPrev`, `onNext`, `onRemembered`, `onNeedReview`, `isMarked`. Nút được đánh dấu đổi sang màu đậm; "Quay lại" mờ ở thẻ đầu. `canGoNext` luôn là `true`, vì ở thẻ cuối "Tiếp theo" mở màn tổng kết.
