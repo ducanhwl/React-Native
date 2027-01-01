@@ -155,9 +155,7 @@ Props: `card`, `isFlipped`, `onFlip`, `width`, `height`. Hai mặt chồng lên 
 
 | Mặt trước | Mặt sau |
 |---|---|
-| <img width="283" height="193" alt="image" src="https://github.com/user-attachments/assets/9a28938e-2fe6-453c-8ba0-9aaf2c96f20d" />
- | <img width="273" height="199" alt="image" src="https://github.com/user-attachments/assets/82365c77-ef46-4cd1-9591-de79f1255555" />
- |
+| <img width="283" height="193" alt="image" src="https://github.com/user-attachments/assets/9a28938e-2fe6-453c-8ba0-9aaf2c96f20d" />|<img width="273" height="199" alt="image" src="https://github.com/user-attachments/assets/82365c77-ef46-4cd1-9591-de79f1255555" />|
 
 Kích thước thẻ co theo màn hình, rộng tối đa 420:
 
