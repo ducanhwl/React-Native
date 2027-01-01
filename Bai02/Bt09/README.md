@@ -260,11 +260,14 @@ Props: `canGoPrev`, `canGoNext`, `onPrev`, `onNext`, `onRemembered`, `onNeedRevi
 
 | Chưa đánh dấu | Cần ôn tập |
 |---|---|
-| <img src="docs/screenshots/c-ctl.png" width="300"> | <img src="docs/screenshots/c-ctl-review.png" width="300"> |
+| <img width="395" height="64" alt="{FBB5EAD2-EEC8-4246-9D32-DF04ABE1E1C1}" src="https://github.com/user-attachments/assets/6d88fa53-adb9-4456-aa84-c19ef929794b" />
+ | <img width="391" height="66" alt="{5C96A749-032D-4A64-B5F4-4D66083081E3}" src="https://github.com/user-attachments/assets/cc48000a-234c-42e9-a925-f1031cad6f4b" /> |
 
 | Đã nhớ | Sang thẻ 2 |
 |---|---|
-| <img src="docs/screenshots/c-ctl-rem.png" width="300"> | <img src="docs/screenshots/c-ctl-card2.png" width="300"> |
+| <img width="383" height="75" alt="{24A62871-44BC-44F5-B7C4-21962EAF01AE}" src="https://github.com/user-attachments/assets/3582e8ef-03bd-4e75-992f-9a41fafb20ef" />
+ | <img width="771" height="519" alt="{3C3D4792-D696-4083-B726-4D8930356581}" src="https://github.com/user-attachments/assets/4f2542e3-c674-4090-810c-77556e0a9082" />
+ |
 
 ### 5. ResultSummary
 Props: `stats`, `total`, `onRestart`, `onBackToDecks`. Khi xuất hiện, màn hình mờ dần vào và khung phóng to (ảnh chụp sau khi hiệu ứng xong). Biểu tượng theo độ chính xác: từ 80% là 🎉, từ 50% là 💪, còn lại là 📚.
@@ -304,25 +307,5 @@ Props: `stats`, `total`, `onRestart`, `onBackToDecks`. Khi xuất hiện, màn h
 
 | Kết quả |
 |---|
-| <img src="docs/screenshots/08-summary.png" width="300"> |
+| <img width="483" height="448" alt="{D2A87D79-1A20-436D-9821-775CA709B99E}" src="https://github.com/user-attachments/assets/7ffd4799-726e-441d-850e-f1d9e4b660b5" /> |
 
-## Lỗi đã biết
-
-**Đánh dấu một thẻ nhiều lần bị cộng dồn.** `markCard` luôn tăng `stats`, nên bấm "Đã nhớ" 6 lần trong bộ 5 thẻ cho ra 120%. Đổi ý từ "Cần ôn" sang "Đã nhớ" cũng bị tính cả hai.
-
-| Độ chính xác 120% |
-|---|
-| <img src="docs/screenshots/09-summary-bug.png" width="300"> |
-
-Cách sửa đề xuất trong `App.js` (chưa áp dụng vào code): bỏ state `stats`, tính từ `marks`.
-
-```jsx
-const stats = Object.values(marks).reduce(
-  (s, type) => ({ ...s, [type]: s[type] + 1 }),
-  { remembered: 0, review: 0 }
-);
-```
-
-Khi đó xoá luôn `setStats` trong `startDeck` và `markCard`.
-
-Ngoài ra, tiến độ học mất khi tải lại app.
