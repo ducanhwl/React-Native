@@ -155,7 +155,9 @@ Props: `card`, `isFlipped`, `onFlip`, `width`, `height`. Hai mặt chồng lên 
 
 | Mặt trước | Mặt sau |
 |---|---|
-| <img src="docs/screenshots/c-front.png" width="300"> | <img src="docs/screenshots/c-back.png" width="300"> |
+| <img width="283" height="193" alt="image" src="https://github.com/user-attachments/assets/9a28938e-2fe6-453c-8ba0-9aaf2c96f20d" />
+ | <img width="273" height="199" alt="image" src="https://github.com/user-attachments/assets/82365c77-ef46-4cd1-9591-de79f1255555" />
+ |
 
 Kích thước thẻ co theo màn hình, rộng tối đa 420:
 
@@ -169,7 +171,8 @@ Kích thước thẻ co theo màn hình, rộng tối đa 420:
 
 | Màn hình rộng 900 px |
 |---|
-| <img src="docs/screenshots/10-wide.png" width="560"> |
+| <img width="462" height="336" alt="image" src="https://github.com/user-attachments/assets/c61694ea-85b6-48c4-9183-083abc220607" />
+ |
 
 ### 3. ProgressBar
 Props: `current`, `total`. Thanh tím dài dần theo phần trăm.
