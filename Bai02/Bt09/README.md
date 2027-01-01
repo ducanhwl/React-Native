@@ -1,23 +1,11 @@
+#Link Expo https://snack.expo.dev/@ducanh-cdcntt18b/c178e6
+
 # FlashCardApp
 
 Ứng dụng React Native (Expo) học từ vựng Anh – Việt bằng thẻ lật: chọn bộ từ, lật thẻ, đánh dấu "Đã nhớ" / "Cần ôn tập" và xem tổng kết.
 
 > Ảnh chụp từ bản chạy trên trình duyệt (react-native-web), nên có thể hơi khác trên điện thoại.
 
-## Chạy dự án
-
-```bash
-npm install
-npx expo start
-```
-
-## Cấu trúc
-
-```
-App.js            State và chuyển giữa 3 màn hình
-src/components/   DeckCard, Flashcard, ProgressBar, StudyControls, ResultSummary
-src/data/decks.js 3 bộ từ, 13 thẻ
-```
 
 ## App.js
 
@@ -74,7 +62,12 @@ App không dùng thư viện điều hướng mà đổi màn hình theo state: 
 
 | Chọn bộ | Học | Tổng kết |
 |---|---|---|
-| <img src="docs/screenshots/01-decks.png" width="220"> | <img src="docs/screenshots/03-front.png" width="220"> | <img src="docs/screenshots/08-summary.png" width="220"> |
+| <img width="286" height="422" alt="{721F962A-1483-4C21-90C1-264ADDC261AF}" src="https://github.com/user-attachments/assets/28f22909-fc0f-4c5d-a7d2-d3c1a628e543" />
+ | <img width="287" height="579" alt="image" src="https://github.com/user-attachments/assets/a17e6421-0b4f-4800-8be5-742ff935b69b" />
+ | 
+  <img width="277" height="522" alt="image" src="https://github.com/user-attachments/assets/9b6ce178-351f-49df-a005-4600a98f5e04" />
+
+ |
 
 ## Components
 
