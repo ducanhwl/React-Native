@@ -89,9 +89,7 @@ Props: `deck`, `onPress`. Viền trái và chấm tròn lấy màu của bộ t�
 
 | Bình thường | Đang nhấn |
 |---|---|
-| <img width="287" height="125" alt="image" src="https://github.com/user-attachments/assets/f5acc136-d235-4d0c-9b19-748a2e2cc7ed" />
- | <img width="283" height="124" alt="image" src="https://github.com/user-attachments/assets/07d5d960-fbd2-4778-92e6-91b73ec408aa" />
- |
+| <img width="287" height="125" alt="image" src="https://github.com/user-attachments/assets/f5acc136-d235-4d0c-9b19-748a2e2cc7ed" />|<img width="283" height="124" alt="image" src="https://github.com/user-attachments/assets/07d5d960-fbd2-4778-92e6-91b73ec408aa" />|
 
 ### 2. Flashcard
 Props: `card`, `isFlipped`, `onFlip`, `width`, `height`. Hai mặt chồng lên nhau, xoay quanh trục Y bằng `Animated.spring`.
