@@ -62,12 +62,7 @@ App không dùng thư viện điều hướng mà đổi màn hình theo state: 
 
 | Chọn bộ | Học | Tổng kết |
 |---|---|---|
-| <img width="286" height="422" alt="{721F962A-1483-4C21-90C1-264ADDC261AF}" src="https://github.com/user-attachments/assets/28f22909-fc0f-4c5d-a7d2-d3c1a628e543" />
- | <img width="287" height="579" alt="image" src="https://github.com/user-attachments/assets/a17e6421-0b4f-4800-8be5-742ff935b69b" />
- | 
-  <img width="277" height="522" alt="image" src="https://github.com/user-attachments/assets/9b6ce178-351f-49df-a005-4600a98f5e04" />
-
- |
+| <img width="286" height="422" alt="{721F962A-1483-4C21-90C1-264ADDC261AF}" src="https://github.com/user-attachments/assets/28f22909-fc0f-4c5d-a7d2-d3c1a628e543" />| <img width="287" height="579" alt="image" src="https://github.com/user-attachments/assets/a17e6421-0b4f-4800-8be5-742ff935b69b" />|<img width="277" height="522" alt="image" src="https://github.com/user-attachments/assets/9b6ce178-351f-49df-a005-4600a98f5e04" />|
 
 ## Components
 
