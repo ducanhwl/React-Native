@@ -1,4 +1,4 @@
-<img width="1162" height="601" alt="{F8BE31D5-08E3-404A-B827-AA0DC6077E5F}" src="https://github.com/user-attachments/assets/0baf060d-3137-489b-9f88-9be375aca7c5" /># Link Expo: https://snack.expo.dev/@ducanh-cdcntt18b/bai02bt10shoppingapp
+# Link Expo: https://snack.expo.dev/@ducanh-cdcntt18b/bai02bt10shoppingapp
 
 
 # Bài tập 10 - ShoppingApp (React Native + Redux)
